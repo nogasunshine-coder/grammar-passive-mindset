@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Passive Voice – Interactive Lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #c0392b;
+    --gold: #d4a017;
+    --teal: #1a6b6b;
+    --light-teal: #e8f4f4;
+    --muted: #7a7060;
+    --border: #c8c0b0;
+    --correct: #27ae60;
+    --wrong: #c0392b;
+    --highlight: #fff3cd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+  }
+  .header-title span { color: var(--gold); }
+  .score-display {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .score-badge {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: rgba(255,255,255,0.1);
+    height: 4px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ── EXPLANATION SECTION ── */
+  .explanation-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 40px 48px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .explanation-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%);
+  }
+  .explanation-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .explanation-card .subtitle {
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+    direction: rtl;
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  @media (max-width: 640px) { .concept-grid { grid-template-columns: 1fr; } }
+
+  .concept-box {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    padding: 20px 24px;
+  }
+  .concept-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-style: italic;
+  }
+  .concept-box p, .concept-box li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.85);
+  }
+  .concept-box ul { list-style: none; }
+  .concept-box ul li::before { content: '→ '; color: var(--gold); }
+  .concept-box .hebrew-note {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.5);
+    direction: rtl;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .formula-box {
+    background: rgba(192,57,43,0.2);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 3px 3px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--paper);
+  }
+  .formula-box strong { color: var(--gold); }
+
+  .example-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 640px) { .example-row { grid-template-columns: 1fr; } }
+
+  .example-item {
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+  .example-item .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .example-item .sentence { color: var(--paper); }
+  .example-item .translation { color: rgba(245,240,232,0.5); font-size: 0.8rem; direction: rtl; margin-top: 4px; }
+
+  .tense-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.82rem;
+  }
+  .tense-table th {
+    background: rgba(212,160,23,0.2);
+    color: var(--gold);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+  }
+  .tense-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: rgba(245,240,232,0.85);
+  }
+  .tense-table td:first-child { color: var(--gold); font-family: 'DM Mono', monospace; }
+  .tense-table tr:last-child td { border-bottom: none; }
+
+  /* ── SECTION HEADERS ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 24px;
+  }
+  .section-divider .num {
+    width: 40px; height: 40px;
+    background: var(--accent);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section-divider h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+  .section-divider .meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EXERCISE CARDS ── */
+  .exercise-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s;
+  }
+  .exercise-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+  .exercise-card.completed { border-left: 4px solid var(--correct); }
+  .exercise-card.incorrect-final { border-left: 4px solid var(--wrong); }
+
+  .card-header {
+    background: var(--cream);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header .q-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .card-header .time-est {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--paper);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .card-header .points {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--teal);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .card-body { padding: 20px 24px 24px; }
+
+  .question-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .question-text .sentence {
+    font-style: italic;
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .question-text .time-expr {
+    background: var(--highlight);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-style: normal;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #7d5a00;
+  }
+
+  /* MCQ */
+  .mcq-options {
+    display: grid;
+    gap: 8px;
+  }
+  .mcq-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.92rem;
+    background: white;
+    text-align: left;
+    width: 100%;
+  }
+  .mcq-option:hover:not(:disabled) {
+    border-color: var(--teal);
+    background: var(--light-teal);
+  }
+  .mcq-option.selected { border-color: var(--teal); background: var(--light-teal); }
+  .mcq-option.correct { border-color: var(--correct); background: #eafaf1; color: #1a5c35; }
+  .mcq-option.wrong { border-color: var(--wrong); background: #fdecea; color: #7b1a14; }
+  .mcq-option:disabled { cursor: default; }
+
+  .option-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .mcq-option.selected .option-letter { background: var(--teal); color: white; }
+  .mcq-option.correct .option-letter { background: var(--correct); color: white; }
+  .mcq-option.wrong .option-letter { background: var(--wrong); color: white; }
+
+  /* Fill-in */
+  .fill-input {
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 420px;
+    transition: border-color 0.15s;
+    background: white;
+    color: var(--ink);
+  }
+  .fill-input:focus { outline: none; border-color: var(--teal); }
+  .fill-input.correct { border-color: var(--correct); background: #eafaf1; }
+  .fill-input.wrong { border-color: var(--wrong); background: #fdecea; }
+
+  .inline-blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--teal);
+    min-width: 120px;
+    padding: 2px 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9em;
+    text-align: center;
+    background: var(--light-teal);
+    border-radius: 2px 2px 0 0;
+  }
+  .inline-blank-input {
+    border: none;
+    border-bottom: 2px solid var(--teal);
+    background: var(--light-teal);
+    padding: 3px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88rem;
+    width: 150px;
+    text-align: center;
+    outline: none;
+    color: var(--ink);
+  }
+  .inline-blank-input.correct { border-bottom-color: var(--correct); background: #eafaf1; }
+  .inline-blank-input.wrong { border-bottom-color: var(--wrong); background: #fdecea; }
+
+  /* Textarea */
+  .open-textarea {
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    width: 100%;
+    resize: vertical;
+    min-height: 90px;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .open-textarea:focus { outline: none; border-color: var(--teal); }
+  .open-textarea.answered { border-color: var(--correct); background: #f9fff9; }
+
+  /* Buttons */
+  .check-btn {
+    margin-top: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+  .check-btn:hover { background: var(--teal); }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.correct { background: #eafaf1; border: 1px solid #a8e6c1; color: #1a5c35; display: block; }
+  .feedback.wrong { background: #fdecea; border: 1px solid #f5b7b1; color: #7b1a14; display: block; }
+  .feedback.info { background: var(--light-teal); border: 1px solid #a0d4d4; color: var(--teal); display: block; }
+  .feedback strong { font-weight: 700; }
+
+  /* Transform exercise */
+  .transform-pair {
+    background: var(--cream);
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .transform-pair .active-sent {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .transform-pair .passive-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* Translation */
+  .translation-source {
+    background: #fff8e1;
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 0 3px 3px 0;
+    font-size: 0.95rem;
+    direction: rtl;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  /* Matching */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 500px) { .match-grid { grid-template-columns: 1fr; } }
+
+  .match-item {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+    background: white;
+    text-align: left;
+    width: 100%;
+  }
+  .match-item:hover:not(:disabled) { border-color: var(--teal); background: var(--light-teal); }
+  .match-item.selected { border-color: var(--gold); background: #fff8e1; }
+  .match-item.matched { border-color: var(--correct); background: #eafaf1; cursor: default; }
+  .match-item.wrong-match { border-color: var(--wrong); background: #fdecea; }
+
+  /* ── FINAL SCORE ── */
+  .final-section {
+    display: none;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 48px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .final-section.show { display: block; }
+  .final-score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin: 16px 0;
+  }
+  .final-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .final-section .grade-word {
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .final-section .breakdown {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+    text-align: center;
+  }
+  .breakdown-item { background: rgba(255,255,255,0.07); padding: 12px 20px; border-radius: 3px; }
+  .breakdown-item .b-num { font-family: 'DM Mono', monospace; font-size: 1.3rem; color: var(--gold); }
+  .breakdown-item .b-label { font-size: 0.75rem; color: rgba(245,240,232,0.6); margin-top: 4px; }
+
+  .submit-all-btn {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 14px 40px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 40px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .submit-all-btn:hover { background: var(--accent); color: white; }
+
+  /* Helpers */
+  .hint-text { font-size: 0.78rem; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .tag { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .tag-mcq { background: #e3f2fd; color: #1565c0; }
+  .tag-fill { background: #e8f5e9; color: #2e7d32; }
+  .tag-open { background: #fff3e0; color: #e65100; }
+  .tag-transform { background: #f3e5f5; color: #6a1b9a; }
+  .tag-translate { background: #fce4ec; color: #880e4f; }
+  .tag-match { background: #e0f2f1; color: #00695c; }
+
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .word-chip {
+    padding: 4px 12px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .word-chip:hover { background: var(--light-teal); border-color: var(--teal); }
+  .word-chip.used { opacity: 0.35; text-decoration: line-through; cursor: default; }
+
+  .char-count { font-size: 0.75rem; color: var(--muted); text-align: right; margin-top: 4px; }
+
+  .irregulars-note {
+    background: #fff8e1;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+  }
+  .irregulars-note strong { color: #7d5a00; }
+
+  /* ── AUTO-SAVE INDICATOR ── */
+  .autosave-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 16px;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 200;
+    border-left: 3px solid var(--gold);
+  }
+  .autosave-toast.show { opacity: 1; }
+
+  /* ── SORT & ORDER exercise ── */
+  .sortable-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .sort-word {
+    padding: 6px 14px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .sort-word:hover { border-color: var(--teal); background: var(--light-teal); }
+  .sort-word.dragging { opacity: 0.4; }
+  .sort-dropzone {
+    min-height: 50px;
+    border: 2px dashed var(--border);
+    border-radius: 3px;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--cream);
+  }
+  .sort-dropzone.drag-over { border-color: var(--teal); background: var(--light-teal); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title">The <span>Passive Voice</span> – Interactive Lesson</div>
+    <div class="score-display">
+      <span class="score-badge" id="scoreDisplay">0 / 100</span>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="main">
+
+  <!-- ===== EXPLANATION ===== -->
+  <div class="explanation-card">
+    <h1>The Passive Voice</h1>
+    <p class="subtitle">זמן הסביל – מה זה, למה זה, ואיך משתמשים בזה</p>
+
+    <div class="formula-box">
+      <strong>FORMULA:</strong> &nbsp; Subject + <strong>be</strong> (conjugated) + <strong>past participle</strong> &nbsp; [+ by + agent]
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-box">
+        <h3>🇬🇧 What is Passive Voice?</h3>
+        <p>In the <strong>active voice</strong>, the subject <em>does</em> the action. In the <strong>passive voice</strong>, the subject <em>receives</em> the action — something is <em>done to it</em>.</p>
+        <br>
+        <ul>
+          <li><strong>Active:</strong> The teacher <em>explains</em> the lesson.</li>
+          <li><strong>Passive:</strong> The lesson <em>is explained</em> by the teacher.</li>
+        </ul>
+        <p class="hebrew-note">בפאסיב, מה שהיה מושא הופך לנושא של המשפט</p>
+      </div>
+
+      <div class="concept-box">
+        <h3>🇮🇱 Hebrew vs. English</h3>
+        <p>In <strong>Hebrew</strong>, the passive is formed using special conjugation patterns (בניינים: נִפְעַל, פֻּעַל, הֻפְעַל) — which feels complex and somewhat formal.</p>
+        <br>
+        <p>In <strong>English</strong>, the passive is extremely common in everyday speech, news, science, signs, and conversation. You'll encounter it constantly!</p>
+        <p class="hebrew-note">בעברית: "הספר נכתב" | באנגלית: "The book was written" – הרבה יותר שגיר</p>
+      </div>
+
+      <div class="concept-box">
+        <h3>📅 When do we use it?</h3>
+        <ul>
+          <li>When the doer is <strong>unknown</strong>: <em>My wallet was stolen.</em></li>
+          <li>When the doer is <strong>obvious</strong>: <em>He was arrested.</em></li>
+          <li>When the doer is <strong>unimportant</strong>: <em>Rice is grown in Asia.</em></li>
+          <li>In <strong>formal/scientific</strong> writing: <em>The experiment was conducted…</em></li>
+          <li>On <strong>signs & notices</strong>: <em>Dogs are not allowed.</em></li>
+        </ul>
+      </div>
+
+      <div class="concept-box">
+        <h3>⚡ Irregular Past Participles</h3>
+        <p>Many common verbs have <strong>irregular past participles</strong> — you must memorize these!</p>
+        <br>
+        <ul>
+          <li>write → <strong>written</strong></li>
+          <li>break → <strong>broken</strong></li>
+          <li>build → <strong>built</strong></li>
+          <li>sell → <strong>sold</strong></li>
+          <li>steal → <strong>stolen</strong></li>
+          <li>find → <strong>found</strong></li>
+          <li>take → <strong>taken</strong></li>
+          <li>make → <strong>made</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:24px; overflow-x:auto;">
+      <table class="tense-table">
+        <thead>
+          <tr>
+            <th>Tense</th>
+            <th>Formula</th>
+            <th>Example</th>
+            <th style="direction:rtl">דוגמה בעברית</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Present Simple</td><td>am/is/are + PP</td><td>The car <strong>is washed</strong> every week.</td><td>המכונית נשטפת כל שבוע.</td></tr>
+          <tr><td>Past Simple</td><td>was/were + PP</td><td>The window <strong>was broken</strong> yesterday.</td><td>החלון נשבר אתמול.</td></tr>
+          <tr><td>Future Simple</td><td>will be + PP</td><td>The results <strong>will be announced</strong> tomorrow.</td><td>התוצאות יוכרזו מחר.</td></tr>
+          <tr><td>Present Perfect</td><td>has/have been + PP</td><td>The letter <strong>has been sent</strong>.</td><td>המכתב נשלח (כבר).</td></tr>
+          <tr><td>Present Continuous</td><td>am/is/are being + PP</td><td>The road <strong>is being repaired</strong>.</td><td>הכביש נמצא בתיקון.</td></tr>
+          <tr><td>Past Continuous</td><td>was/were being + PP</td><td>The suspect <strong>was being questioned</strong>.</td><td>החשוד נחקר.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 1: MCQ ===== -->
+  <div class="section-divider">
+    <div class="num">1</div>
+    <div>
+      <h2>Identify the Tense &amp; Form</h2>
+      <div class="meta">שאלות אמריקאיות • ~8 דקות • 20 נקודות</div>
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="exercise-card" id="card-q1">
+    <div class="card-header">
+      <span class="q-label">Question 1 &nbsp;<span class="tag tag-mcq">MCQ</span></span>
+      <span class="points" id="pts-q1">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Which sentence is in the <strong>passive voice</strong>?</p>
+      <div class="mcq-options" id="mcq-q1">
+        <button class="mcq-option" onclick="checkMCQ('q1','A',this)" data-correct="false"><span class="option-letter">A</span> Shakespeare wrote many famous plays.</button>
+        <button class="mcq-option" onclick="checkMCQ('q1','B',this)" data-correct="true"><span class="option-letter">B</span> Many famous plays were written by Shakespeare.</button>
+        <button class="mcq-option" onclick="checkMCQ('q1','C',this)" data-correct="false"><span class="option-letter">C</span> Shakespeare had written many famous plays.</button>
+        <button class="mcq-option" onclick="checkMCQ('q1','D',this)" data-correct="false"><span class="option-letter">D</span> Shakespeare will write more plays.</button>
+      </div>
+      <div class="feedback" id="fb-q1"></div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="exercise-card" id="card-q2">
+    <div class="card-header">
+      <span class="q-label">Question 2 &nbsp;<span class="tag tag-mcq">MCQ</span></span>
+      <span class="points" id="pts-q2">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">The sentence <span class="sentence">"The bridge <span class="time-expr">is currently</span> being built."</span> is in the tense:</p>
+      <div class="mcq-options" id="mcq-q2">
+        <button class="mcq-option" onclick="checkMCQ('q2','A',this)" data-correct="false"><span class="option-letter">A</span> Present Simple Passive</button>
+        <button class="mcq-option" onclick="checkMCQ('q2','B',this)" data-correct="true"><span class="option-letter">B</span> Present Continuous Passive</button>
+        <button class="mcq-option" onclick="checkMCQ('q2','C',this)" data-correct="false"><span class="option-letter">C</span> Past Continuous Passive</button>
+        <button class="mcq-option" onclick="checkMCQ('q2','D',this)" data-correct="false"><span class="option-letter">D</span> Present Perfect Passive</button>
+      </div>
+      <div class="feedback" id="fb-q2"></div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="exercise-card" id="card-q3">
+    <div class="card-header">
+      <span class="q-label">Question 3 &nbsp;<span class="tag tag-mcq">MCQ</span></span>
+      <span class="points" id="pts-q3">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Choose the correct passive form: <em>"Someone stole my bike <span class="time-expr">last night</span>."</em> → </p>
+      <div class="mcq-options" id="mcq-q3">
+        <button class="mcq-option" onclick="checkMCQ('q3','A',this)" data-correct="false"><span class="option-letter">A</span> My bike is stolen last night.</button>
+        <button class="mcq-option" onclick="checkMCQ('q3','B',this)" data-correct="false"><span class="option-letter">B</span> My bike has been stolen last night.</button>
+        <button class="mcq-option" onclick="checkMCQ('q3','C',this)" data-correct="true"><span class="option-letter">C</span> My bike was stolen last night.</button>
+        <button class="mcq-option" onclick="checkMCQ('q3','D',this)" data-correct="false"><span class="option-letter">D</span> My bike were stolen last night.</button>
+      </div>
+      <div class="feedback" id="fb-q3"></div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="exercise-card" id="card-q4">
+    <div class="card-header">
+      <span class="q-label">Question 4 &nbsp;<span class="tag tag-mcq">MCQ</span></span>
+      <span class="points" id="pts-q4">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Why is the passive voice used in this sentence? <span class="sentence">"Oil <span class="time-expr">has recently</span> been found in the region."</span></p>
+      <div class="mcq-options" id="mcq-q4">
+        <button class="mcq-option" onclick="checkMCQ('q4','A',this)" data-correct="false"><span class="option-letter">A</span> To make the sentence shorter.</button>
+        <button class="mcq-option" onclick="checkMCQ('q4','B',this)" data-correct="true"><span class="option-letter">B</span> Because the doer of the action is not important or not known.</button>
+        <button class="mcq-option" onclick="checkMCQ('q4','C',this)" data-correct="false"><span class="option-letter">C</span> To make the sentence sound more informal.</button>
+        <button class="mcq-option" onclick="checkMCQ('q4','D',this)" data-correct="false"><span class="option-letter">D</span> Because it is a question.</button>
+      </div>
+      <div class="feedback" id="fb-q4"></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: FILL-IN ===== -->
+  <div class="section-divider">
+    <div class="num">2</div>
+    <div>
+      <h2>Complete the Passive Sentences</h2>
+      <div class="meta">השלמת משפטים • ~10 דקות • 25 נקודות</div>
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <div class="irregulars-note">
+    💡 <strong>Reminder – Irregular Past Participles:</strong> &nbsp;
+    write→<strong>written</strong> &nbsp;|&nbsp; break→<strong>broken</strong> &nbsp;|&nbsp; sell→<strong>sold</strong> &nbsp;|&nbsp; build→<strong>built</strong> &nbsp;|&nbsp; steal→<strong>stolen</strong> &nbsp;|&nbsp; find→<strong>found</strong> &nbsp;|&nbsp; make→<strong>made</strong> &nbsp;|&nbsp; teach→<strong>taught</strong> &nbsp;|&nbsp; speak→<strong>spoken</strong> &nbsp;|&nbsp; hold→<strong>held</strong>
+  </div>
+
+  <!-- Q5 -->
+  <div class="exercise-card" id="card-q5">
+    <div class="card-header">
+      <span class="q-label">Question 5 &nbsp;<span class="tag tag-fill">Fill-in</span></span>
+      <span class="points" id="pts-q5">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">English <span class="time-expr">is</span> ________ all over the world. <em>(speak)</em></p>
+      <p class="hint-text">⏰ Time expression hint: "all over the world" → general fact → Present Simple Passive</p>
+      <input type="text" class="fill-input" id="input-q5" placeholder="Type the correct form..." oninput="autoSave('q5')">
+      <button class="check-btn" onclick="checkFill('q5', ['spoken'])">Check Answer</button>
+      <div class="feedback" id="fb-q5"></div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="exercise-card" id="card-q6">
+    <div class="card-header">
+      <span class="q-label">Question 6 &nbsp;<span class="tag tag-fill">Fill-in</span></span>
+      <span class="points" id="pts-q6">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">The new school ________ <span class="time-expr">last year</span>. <em>(build)</em></p>
+      <p class="hint-text">⏰ "Last year" → completed action in the past → Past Simple Passive</p>
+      <input type="text" class="fill-input" id="input-q6" placeholder="was/were + past participle..." oninput="autoSave('q6')">
+      <button class="check-btn" onclick="checkFill('q6', ['was built'])">Check Answer</button>
+      <div class="feedback" id="fb-q6"></div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="exercise-card" id="card-q7">
+    <div class="card-header">
+      <span class="q-label">Question 7 &nbsp;<span class="tag tag-fill">Fill-in</span></span>
+      <span class="points" id="pts-q7">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">The winners ________ <span class="time-expr">tomorrow</span> at the ceremony. <em>(announce)</em></p>
+      <p class="hint-text">⏰ "Tomorrow" → future → Future Simple Passive</p>
+      <input type="text" class="fill-input" id="input-q7" placeholder="will be + past participle..." oninput="autoSave('q7')">
+      <button class="check-btn" onclick="checkFill('q7', ['will be announced'])">Check Answer</button>
+      <div class="feedback" id="fb-q7"></div>
+    </div>
+  </div>
+
+  <!-- Q8 – inline blanks -->
+  <div class="exercise-card" id="card-q8">
+    <div class="card-header">
+      <span class="q-label">Question 8 &nbsp;<span class="tag tag-fill">Fill-in</span></span>
+      <span class="points" id="pts-q8">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">The Harry Potter books <input type="text" class="inline-blank-input" id="input-q8a" placeholder="___________" oninput="autoSave('q8')"> by J.K. Rowling and they <input type="text" class="inline-blank-input" id="input-q8b" placeholder="___________" oninput="autoSave('q8')"> into more than 80 languages. <em>(write / translate)</em></p>
+      <p class="hint-text">Both are completed facts from the past → Past Simple Passive for the first; use Present Perfect for the ongoing fact</p>
+      <button class="check-btn" onclick="checkDoubleBlank('q8', 'q8a', ['were written'], 'q8b', ['have been translated'])">Check Answer</button>
+      <div class="feedback" id="fb-q8"></div>
+    </div>
+  </div>
+
+  <!-- Q9 word bank -->
+  <div class="exercise-card" id="card-q9">
+    <div class="card-header">
+      <span class="q-label">Question 9 &nbsp;<span class="tag tag-fill">Word Bank</span></span>
+      <span class="points" id="pts-q9">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Choose from the word bank to complete: <em>"The stolen painting ________ by a security guard <span class="time-expr">while</span> it was being moved."</em></p>
+      <div class="word-bank" id="bank-q9">
+        <span class="word-chip" onclick="selectWord('q9','was found',this)">was found</span>
+        <span class="word-chip" onclick="selectWord('q9','found',this)">found</span>
+        <span class="word-chip" onclick="selectWord('q9','is found',this)">is found</span>
+        <span class="word-chip" onclick="selectWord('q9','has been found',this)">has been found</span>
+      </div>
+      <input type="text" class="fill-input" id="input-q9" placeholder="Click a word above..." readonly oninput="autoSave('q9')">
+      <button class="check-btn" onclick="checkFill('q9', ['was found'])">Check Answer</button>
+      <div class="feedback" id="fb-q9"></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: TRANSFORM ===== -->
+  <div class="section-divider">
+    <div class="num">3</div>
+    <div>
+      <h2>Active → Passive Transformation</h2>
+      <div class="meta">שינוי ממשפט פעיל לסביל • ~10 דקות • 20 נקודות</div>
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="exercise-card" id="card-q10">
+    <div class="card-header">
+      <span class="q-label">Question 10 &nbsp;<span class="tag tag-transform">Transform</span></span>
+      <span class="points" id="pts-q10">0/5</span>
+    </div>
+    <div class="card-body">
+      <div class="transform-pair">
+        <div class="active-sent">Active: &nbsp; The chef made this cake <span class="time-expr">this morning</span>.</div>
+        <div class="passive-label">→ Passive:</div>
+        <input type="text" class="fill-input" id="input-q10" placeholder="This cake ..." style="max-width:100%" oninput="autoSave('q10')">
+      </div>
+      <p class="hint-text">Keep the time expression! Start with "This cake..."</p>
+      <button class="check-btn" onclick="checkFill('q10', ['this cake was made by the chef this morning', 'this cake was made this morning by the chef', 'this cake was made this morning'])">Check Answer</button>
+      <div class="feedback" id="fb-q10"></div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="exercise-card" id="card-q11">
+    <div class="card-header">
+      <span class="q-label">Question 11 &nbsp;<span class="tag tag-transform">Transform</span></span>
+      <span class="points" id="pts-q11">0/5</span>
+    </div>
+    <div class="card-body">
+      <div class="transform-pair">
+        <div class="active-sent">Active: &nbsp; Workers are currently repairing the road.</div>
+        <div class="passive-label">→ Passive:</div>
+        <input type="text" class="fill-input" id="input-q11" placeholder="The road ..." style="max-width:100%" oninput="autoSave('q11')">
+      </div>
+      <p class="hint-text">"Currently" → Present Continuous Passive: is/are being + past participle</p>
+      <button class="check-btn" onclick="checkFill('q11', ['the road is currently being repaired', 'the road is being repaired', 'the road is being currently repaired'])">Check Answer</button>
+      <div class="feedback" id="fb-q11"></div>
+    </div>
+  </div>
+
+  <!-- Q12 open transform -->
+  <div class="exercise-card" id="card-q12">
+    <div class="card-header">
+      <span class="q-label">Question 12 &nbsp;<span class="tag tag-transform">Transform</span></span>
+      <span class="points" id="pts-q12">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Write the passive form of <strong>TWO</strong> of these sentences (your choice):</p>
+      <div style="background:var(--cream); padding:12px 16px; border-radius:3px; margin-bottom:12px; font-size:0.87rem; line-height:2;">
+        <strong>a)</strong> Scientists have discovered a new planet. &nbsp;&nbsp;
+        <strong>b)</strong> The police arrested three suspects <span class="time-expr">last week</span>. &nbsp;&nbsp;
+        <strong>c)</strong> Someone will deliver the package <span class="time-expr">tomorrow</span>.
+      </div>
+      <textarea class="open-textarea" id="input-q12" placeholder="Write your two passive sentences here..." oninput="autoSave('q12'); updateCharCount('q12')"></textarea>
+      <div class="char-count" id="count-q12">0 characters</div>
+      <button class="check-btn" onclick="checkOpen('q12')">Submit Answer</button>
+      <div class="feedback" id="fb-q12"></div>
+    </div>
+  </div>
+
+  <!-- Q13 sort sentence -->
+  <div class="exercise-card" id="card-q13">
+    <div class="card-header">
+      <span class="q-label">Question 13 &nbsp;<span class="tag tag-transform">Unscramble</span></span>
+      <span class="points" id="pts-q13">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Arrange these words into a correct passive sentence:</p>
+      <div class="word-bank" id="scramble-q13">
+        <span class="word-chip" onclick="addToAnswer('q13', 'The', this)">The</span>
+        <span class="word-chip" onclick="addToAnswer('q13', 'museum', this)">museum</span>
+        <span class="word-chip" onclick="addToAnswer('q13', 'in 1902', this)">in 1902</span>
+        <span class="word-chip" onclick="addToAnswer('q13', 'was', this)">was</span>
+        <span class="word-chip" onclick="addToAnswer('q13', 'founded', this)">founded</span>
+        <span class="word-chip" onclick="addToAnswer('q13', 'by the king', this)">by the king</span>
+        <span class="word-chip" onclick="addToAnswer('q13', 'sold', this)">sold</span>
+      </div>
+      <div id="answer-q13" style="min-height:36px; background:var(--cream); border-radius:3px; padding:8px 12px; font-family:'DM Mono',monospace; font-size:0.88rem; margin-bottom:8px; cursor:pointer;" onclick="clearAnswer('q13')" title="Click to clear">
+        <span style="color:var(--muted); font-size:0.78rem;">Click words above to build your sentence | Click here to clear</span>
+      </div>
+      <input type="hidden" id="input-q13">
+      <button class="check-btn" onclick="checkScramble('q13', ['the museum was founded in 1902 by the king', 'the museum was founded by the king in 1902'])">Check Answer</button>
+      <div class="feedback" id="fb-q13"></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: TRANSLATION ===== -->
+  <div class="section-divider">
+    <div class="num">4</div>
+    <div>
+      <h2>Translate to English</h2>
+      <div class="meta">תרגום מעברית לאנגלית • ~8 דקות • 15 נקודות</div>
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="exercise-card" id="card-q14">
+    <div class="card-header">
+      <span class="q-label">Question 14 &nbsp;<span class="tag tag-translate">Translate</span></span>
+      <span class="points" id="pts-q14">0/5</span>
+    </div>
+    <div class="card-body">
+      <div class="translation-source">הספר נמכר במיליוני עותקים ברחבי העולם.</div>
+      <input type="text" class="fill-input" id="input-q14" placeholder="The book ..." style="max-width:100%" oninput="autoSave('q14')">
+      <p class="hint-text">Hint: "throughout the world" → general fact → Present Simple Passive; "sell" is irregular → sold</p>
+      <button class="check-btn" onclick="checkFill('q14', ['the book is sold in millions of copies around the world', 'the book is sold in millions of copies throughout the world', 'the book has been sold in millions of copies', 'the book is sold in millions of copies worldwide'])">Check Answer</button>
+      <div class="feedback" id="fb-q14"></div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="exercise-card" id="card-q15">
+    <div class="card-header">
+      <span class="q-label">Question 15 &nbsp;<span class="tag tag-translate">Translate</span></span>
+      <span class="points" id="pts-q15">0/5</span>
+    </div>
+    <div class="card-body">
+      <div class="translation-source">שלושה בתים נבנו בשכונה החדשה בחודש שעבר.</div>
+      <input type="text" class="fill-input" id="input-q15" placeholder="Three houses ..." style="max-width:100%" oninput="autoSave('q15')">
+      <p class="hint-text">Hint: "last month" → Past Simple Passive; "build" is irregular → built</p>
+      <button class="check-btn" onclick="checkFill('q15', ['three houses were built in the new neighborhood last month', 'three houses were built last month in the new neighborhood'])">Check Answer</button>
+      <div class="feedback" id="fb-q15"></div>
+    </div>
+  </div>
+
+  <!-- Q16 open translation -->
+  <div class="exercise-card" id="card-q16">
+    <div class="card-header">
+      <span class="q-label">Question 16 &nbsp;<span class="tag tag-translate">Translate</span></span>
+      <span class="points" id="pts-q16">0/5</span>
+    </div>
+    <div class="card-body">
+      <div class="translation-source">הכביש הזה יתוקן בשנה הבאה, אבל הגשר כבר תוקן לפני שבוע.</div>
+      <textarea class="open-textarea" id="input-q16" placeholder="This road will be..." oninput="autoSave('q16'); updateCharCount('q16')"></textarea>
+      <div class="char-count" id="count-q16">0 characters</div>
+      <button class="check-btn" onclick="checkOpen('q16')">Submit Answer</button>
+      <div class="feedback" id="fb-q16"></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: OPEN QUESTIONS ===== -->
+  <div class="section-divider">
+    <div class="num">5</div>
+    <div>
+      <h2>Open Questions &amp; Creative Writing</h2>
+      <div class="meta">שאלות פתוחות • ~12 דקות • 20 נקודות</div>
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="exercise-card" id="card-q17">
+    <div class="card-header">
+      <span class="q-label">Question 17 &nbsp;<span class="tag tag-open">Open</span></span>
+      <span class="points" id="pts-q17">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Read this notice from a school: <span class="sentence">"Students are not allowed to use phones during class. All phones must be switched off. Bags should be left outside the classroom."</span></p>
+      <p style="font-size:0.9rem; margin-bottom:12px; color:var(--muted);">Explain in Hebrew: Why did the school write this notice using passive voice? What effect does it create? (3-4 sentences in Hebrew)</p>
+      <textarea class="open-textarea" id="input-q17" placeholder="כתוב את תשובתך בעברית כאן..." style="direction:rtl" oninput="autoSave('q17'); updateCharCount('q17')"></textarea>
+      <div class="char-count" id="count-q17">0 characters</div>
+      <button class="check-btn" onclick="checkOpen('q17')">Submit Answer</button>
+      <div class="feedback" id="fb-q17"></div>
+    </div>
+  </div>
+
+  <!-- Q18 – error correction -->
+  <div class="exercise-card" id="card-q18">
+    <div class="card-header">
+      <span class="q-label">Question 18 &nbsp;<span class="tag tag-open">Error Correction</span></span>
+      <span class="points" id="pts-q18">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Each of these sentences has a mistake. Write the correct version for <strong>all three</strong>:</p>
+      <div style="background:var(--cream); padding:14px 18px; border-radius:3px; margin-bottom:14px; font-size:0.88rem; line-height:2.2; font-family:'DM Mono',monospace;">
+        1. The cake was bake by my grandmother <span class="time-expr">yesterday</span>.<br>
+        2. The letters were wrote in 1945.<br>
+        3. The game will played <span class="time-expr">on Friday</span>.
+      </div>
+      <textarea class="open-textarea" id="input-q18" placeholder="Write the corrected sentences here..." oninput="autoSave('q18'); updateCharCount('q18')"></textarea>
+      <div class="char-count" id="count-q18">0 characters</div>
+      <button class="check-btn" onclick="checkOpen18()">Check Answers</button>
+      <div class="feedback" id="fb-q18"></div>
+    </div>
+  </div>
+
+  <!-- Q19 creative writing -->
+  <div class="exercise-card" id="card-q19">
+    <div class="card-header">
+      <span class="q-label">Question 19 &nbsp;<span class="tag tag-open">Creative Writing</span></span>
+      <span class="points" id="pts-q19">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">You are a news reporter. Write a short news report (4–6 sentences) about an event that happened in your school or city. You must use the <strong>passive voice at least 3 times</strong>. Include time expressions like: <span class="time-expr">yesterday</span>, <span class="time-expr">last week</span>, <span class="time-expr">this morning</span>, <span class="time-expr">recently</span>.</p>
+      <p class="hint-text">Example: "A new library was opened in Tel Aviv this week. Two thousand books have been donated..."</p>
+      <textarea class="open-textarea" id="input-q19" style="min-height:130px;" placeholder="Write your news report here..." oninput="autoSave('q19'); updateCharCount('q19')"></textarea>
+      <div class="char-count" id="count-q19">0 characters</div>
+      <button class="check-btn" onclick="checkOpen('q19')">Submit Answer</button>
+      <div class="feedback" id="fb-q19"></div>
+    </div>
+  </div>
+
+  <!-- Q20 reflection -->
+  <div class="exercise-card" id="card-q20">
+    <div class="card-header">
+      <span class="q-label">Question 20 &nbsp;<span class="tag tag-open">Reflection</span></span>
+      <span class="points" id="pts-q20">0/5</span>
+    </div>
+    <div class="card-body">
+      <p class="question-text">Look at these two sentences about the same event:</p>
+      <div style="background:var(--cream); padding:12px 18px; border-radius:3px; margin-bottom:12px; font-size:0.9rem; line-height:2;">
+        <strong>A.</strong> The government increased taxes <span class="time-expr">last year</span>.<br>
+        <strong>B.</strong> Taxes were increased <span class="time-expr">last year</span>.
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">In Hebrew (3–4 sentences): What is the difference in <em>effect</em> between sentence A and B? Who would want to use sentence B, and why? Give a real-life example where this matters.</p>
+      <textarea class="open-textarea" id="input-q20" style="direction:rtl" placeholder="ענה בעברית..." oninput="autoSave('q20'); updateCharCount('q20')"></textarea>
+      <div class="char-count" id="count-q20">0 characters</div>
+      <button class="check-btn" onclick="checkOpen('q20')">Submit Answer</button>
+      <div class="feedback" id="fb-q20"></div>
+    </div>
+  </div>
+
+  <button class="submit-all-btn" onclick="submitAll()">📝 Submit All &amp; See Final Score</button>
+
+  <!-- FINAL SCORE -->
+  <div class="final-section" id="finalSection">
+    <h2>Worksheet Complete!</h2>
+    <div class="final-score-num" id="finalNum">—</div>
+    <div class="grade-word" id="gradeWord"></div>
+    <div class="breakdown">
+      <div class="breakdown-item"><div class="b-num" id="bd-auto">—</div><div class="b-label">Auto-graded</div></div>
+      <div class="breakdown-item"><div class="b-num" id="bd-open">—</div><div class="b-label">Open Questions</div></div>
+      <div class="breakdown-item"><div class="b-num" id="bd-time">—</div><div class="b-label">Time spent</div></div>
+    </div>
+    <p style="margin-top:24px; color:rgba(245,240,232,0.6); font-size:0.85rem;">Your answers have been saved automatically ✓</p>
+  </div>
+
+</main>
+
+<div class="autosave-toast" id="autoSaveToast">✓ Answers saved</div>
+
+<script>
+// ══════════════════════════════════
+//  STATE
+// ══════════════════════════════════
+const STORAGE_KEY = 'passive_voice_lesson_v2';
+const TOTAL_POINTS = 100;
+let scores = {};
+let startTime = Date.now();
+
+// ══════════════════════════════════
+//  LOAD / SAVE
+// ══════════════════════════════════
+function saveState() {
+  const data = {
+    scores,
+    startTime,
+    answers: {}
+  };
+  // collect all inputs
+  document.querySelectorAll('input[type=text], textarea').forEach(el => {
+    if (el.id) data.answers[el.id] = el.value;
+  });
+  // collect hidden inputs
+  document.querySelectorAll('input[type=hidden]').forEach(el => {
+    if (el.id) data.answers[el.id] = el.value;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  const data = JSON.parse(raw);
+  scores = data.scores || {};
+  startTime = data.startTime || Date.now();
+  // restore answers
+  if (data.answers) {
+    Object.entries(data.answers).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+  }
+  // restore scores display
+  Object.keys(scores).forEach(qid => {
+    const card = document.getElementById('card-' + qid);
+    const pts = document.getElementById('pts-' + qid);
+    if (pts) pts.textContent = scores[qid] + '/5';
+    if (scores[qid] > 0 && card) card.classList.add('completed');
+  });
+  updateTotalScore();
+  updateProgress();
+}
+
+// ══════════════════════════════════
+//  TIMER
+// ══════════════════════════════════
+
+
+// ══════════════════════════════════
+//  AUTO SAVE
+// ══════════════════════════════════
+let saveTimeout;
+function autoSave(qid) {
+  saveState();
+  const toast = document.getElementById('autoSaveToast');
+  toast.classList.add('show');
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => toast.classList.remove('show'), 1500);
+}
+
+// ══════════════════════════════════
+//  SCORE HELPERS
+// ══════════════════════════════════
+function setScore(qid, pts) {
+  scores[qid] = pts;
+  const el = document.getElementById('pts-' + qid);
+  if (el) el.textContent = pts + '/5';
+  updateTotalScore();
+  updateProgress();
+  saveState();
+}
+
+function updateTotalScore() {
+  const total = Object.values(scores).reduce((a, b) => a + b, 0);
+  document.getElementById('scoreDisplay').textContent = total + ' / ' + TOTAL_POINTS;
+}
+
+function updateProgress() {
+  const answered = Object.keys(scores).length;
+  const pct = (answered / 20) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function getTotalScore() {
+  return Object.values(scores).reduce((a, b) => a + b, 0);
+}
+
+// ══════════════════════════════════
+//  MCQ
+// ══════════════════════════════════
+function checkMCQ(qid, choice, btn) {
+  const container = document.getElementById('mcq-' + qid);
+  const isCorrect = btn.dataset.correct === 'true';
+  container.querySelectorAll('.mcq-option').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.correct === 'true') b.classList.add('correct');
+  });
+  if (!isCorrect) btn.classList.add('wrong');
+  const fb = document.getElementById('fb-' + qid);
+  const feedbacks = {
+    q1: ['Correct! "were written" is the past participle form with "were" = passive.', 'Not quite. Look for "to be + past participle". The correct answer is B.'],
+    q2: ['Correct! "is being built" → am/is/are + being + PP = Present Continuous Passive.', 'Not quite. "is currently being built" uses "is being" → Present Continuous. Answer: B.'],
+    q3: ['Correct! "last night" → past time → was stolen (Past Simple Passive).', 'Not quite. "Last night" signals past tense. We need was/were + PP. Answer: C.'],
+    q4: ['Correct! We don\'t know who found the oil, so we use passive to focus on the discovery.', 'Not quite. The passive here is used because the doer is unknown. Answer: B.'],
+  };
+  if (isCorrect) {
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✓ ' + feedbacks[qid][0];
+    setScore(qid, 5);
+    document.getElementById('card-' + qid).classList.add('completed');
+  } else {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '✗ ' + feedbacks[qid][1];
+    setScore(qid, 0);
+    document.getElementById('card-' + qid).classList.add('incorrect-final');
+  }
+}
+
+// ══════════════════════════════════
+//  FILL-IN
+// ══════════════════════════════════
+function normalize(str) {
+  return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?]/g, '');
+}
+
+const fillFeedback = {
+  q5: { correct: '✓ Correct! "spoken" is the past participle of "speak" (irregular). Subject: English → is + spoken.', wrong: '✗ The answer is "spoken" (Past Participle of speak). English <strong>is spoken</strong> all over the world.' },
+  q6: { correct: '✓ Correct! "was built" = Past Simple Passive. "build" → irregular → "built".', wrong: '✗ "Last year" needs Past Simple Passive: <strong>was built</strong>. "build" is irregular (build → built).' },
+  q7: { correct: '✓ Correct! "will be announced" = Future Simple Passive.', wrong: '✗ "Tomorrow" signals future: <strong>will be announced</strong>.' },
+  q10: { correct: '✓ Great! Past Simple Passive: was + made. "make" is irregular (make → made).', wrong: '✗ Expected: "This cake <strong>was made</strong> by the chef this morning." (was + made)' },
+  q11: { correct: '✓ Perfect! Present Continuous Passive: is being repaired.', wrong: '✗ Expected: "The road <strong>is being repaired</strong>." (is + being + past participle)' },
+  q14: { correct: '✓ Correct! "sold" is the PP of "sell" (irregular). Present Simple Passive: is sold.', wrong: '✗ Expected: "The book <strong>is sold</strong> in millions of copies around the world." (sell → sold, irregular)' },
+  q15: { correct: '✓ Correct! Past Simple Passive: were built. "build" → "built" (irregular).', wrong: '✗ Expected: "Three houses <strong>were built</strong> in the new neighborhood last month." (build → built, irregular)' },
+};
+
+function checkFill(qid, accepted) {
+  const input = document.getElementById('input-' + qid);
+  const val = normalize(input.value);
+  const isCorrect = accepted.some(a => normalize(a) === val || val.includes(normalize(a)));
+  const fb = document.getElementById('fb-' + qid);
+  if (isCorrect) {
+    input.classList.add('correct'); input.classList.remove('wrong');
+    fb.className = 'feedback correct';
+    fb.innerHTML = fillFeedback[qid] ? fillFeedback[qid].correct : '✓ Correct!';
+    setScore(qid, 5);
+    document.getElementById('card-' + qid).classList.add('completed');
+  } else {
+    input.classList.add('wrong'); input.classList.remove('correct');
+    fb.className = 'feedback wrong';
+    fb.innerHTML = fillFeedback[qid] ? fillFeedback[qid].wrong : '✗ Not quite. Check the formula and try again.';
+    if (!scores[qid]) setScore(qid, 0);
+  }
+  input.disabled = isCorrect;
+  if (isCorrect) input.closest('.exercise-card').querySelector('.check-btn').disabled = true;
+  saveState();
+}
+
+// ══════════════════════════════════
+//  DOUBLE BLANK (Q8)
+// ══════════════════════════════════
+function checkDoubleBlank(qid, id1, acc1, id2, acc2) {
+  const v1 = normalize(document.getElementById('input-' + id1).value);
+  const v2 = normalize(document.getElementById('input-' + id2).value);
+  const c1 = acc1.some(a => normalize(a) === v1 || v1.includes(normalize(a)));
+  const c2 = acc2.some(a => normalize(a) === v2 || v2.includes(normalize(a)));
+  const fb = document.getElementById('fb-' + qid);
+  if (c1 && c2) {
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✓ Both blanks correct! "were written" (Past Simple) and "have been translated" (Present Perfect Passive).';
+    setScore(qid, 5);
+    document.getElementById('card-' + qid).classList.add('completed');
+    document.getElementById('input-' + id1).classList.add('correct');
+    document.getElementById('input-' + id2).classList.add('correct');
+  } else {
+    fb.className = 'feedback wrong';
+    let msg = '✗ ';
+    if (!c1) msg += 'First blank: should be <strong>were written</strong> (Past Simple Passive, irregular). ';
+    if (!c2) msg += 'Second blank: should be <strong>have been translated</strong> (Present Perfect Passive).';
+    fb.innerHTML = msg;
+    if (!c1) document.getElementById('input-' + id1).classList.add('wrong');
+    if (!c2) document.getElementById('input-' + id2).classList.add('wrong');
+    if (!scores[qid]) setScore(qid, 0);
+  }
+  saveState();
+}
+
+// ══════════════════════════════════
+//  WORD BANK SELECT
+// ══════════════════════════════════
+function selectWord(qid, word, chip) {
+  document.querySelectorAll(`#bank-${qid} .word-chip`).forEach(c => c.classList.remove('used'));
+  chip.classList.add('used');
+  document.getElementById('input-' + qid).value = word;
+  autoSave(qid);
+}
+
+// ══════════════════════════════════
+//  SCRAMBLE
+// ══════════════════════════════════
+let scrambleAnswers = { q13: [] };
+
+function addToAnswer(qid, word, chip) {
+  if (chip.classList.contains('used')) return;
+  chip.classList.add('used');
+  scrambleAnswers[qid].push(word);
+  renderAnswerBox(qid);
+  autoSave(qid);
+}
+
+function clearAnswer(qid) {
+  scrambleAnswers[qid] = [];
+  document.querySelectorAll(`#scramble-${qid} .word-chip`).forEach(c => c.classList.remove('used'));
+  renderAnswerBox(qid);
+}
+
+function renderAnswerBox(qid) {
+  const box = document.getElementById('answer-' + qid);
+  const hidden = document.getElementById('input-' + qid);
+  const sentence = scrambleAnswers[qid].join(' ');
+  hidden.value = sentence;
+  if (sentence) {
+    box.innerHTML = '<span style="font-weight:600;">' + sentence + '</span> <span style="font-size:0.72rem; color:var(--muted);">(click to clear)</span>';
+  } else {
+    box.innerHTML = '<span style="color:var(--muted); font-size:0.78rem;">Click words above to build your sentence | Click here to clear</span>';
+  }
+}
+
+function checkScramble(qid, accepted) {
+  const val = normalize(document.getElementById('input-' + qid).value);
+  const isCorrect = accepted.some(a => normalize(a) === val);
+  const fb = document.getElementById('fb-' + qid);
+  if (isCorrect) {
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✓ Perfect sentence! "The museum was founded in 1902 by the king." — Past Simple Passive with irregular "founded".';
+    setScore(qid, 5);
+    document.getElementById('card-' + qid).classList.add('completed');
+  } else {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '✗ Not quite. Expected: <strong>The museum was founded in 1902 by the king.</strong> Remember: was + founded (find→found is a different verb; found/founded = to establish).';
+    if (!scores[qid]) setScore(qid, 0);
+  }
+  saveState();
+}
+
+// ══════════════════════════════════
+//  OPEN QUESTIONS
+// ══════════════════════════════════
+function checkOpen(qid) {
+  const input = document.getElementById('input-' + qid);
+  const val = input.value.trim();
+  const fb = document.getElementById('fb-' + qid);
+  if (val.length < 30) {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '✗ Please write a more complete answer (at least a few sentences).';
+    return;
+  }
+  fb.className = 'feedback info';
+  const msgs = {
+    q12: '✓ Answer submitted! Check: Did you use the correct "to be" form + past participle? Did you include the time expressions? Correct forms: a) A new planet has been discovered (by scientists). b) Three suspects were arrested last week (by the police). c) The package will be delivered tomorrow.',
+    q16: '✓ Answer submitted! Check your work: "This road will be repaired next year, but the bridge was already repaired a week ago." – Future: will be repaired; Past: was repaired.',
+    q17: '✓ Answer submitted! Key idea: The passive creates an impersonal, authoritative tone. It removes personal blame and sounds more like an official rule. Compare: "You are not allowed..." vs "Students are not allowed..." — the passive distances the reader.',
+    q19: '✓ News report submitted! Did you use passive voice at least 3 times? Check for: was/were + PP, has/have been + PP, will be + PP. Do you have at least one time expression?',
+    q20: '✓ Answer submitted! Key insight: Sentence B hides who raised taxes — useful for politicians who want to avoid blame! In English journalism and political speech, passive is often used to obscure responsibility.',
+  };
+  fb.innerHTML = msgs[qid] || '✓ Answer submitted and saved!';
+  input.classList.add('answered');
+  setScore(qid, 5);
+  document.getElementById('card-' + qid).classList.add('completed');
+  saveState();
+}
+
+function checkOpen18() {
+  const input = document.getElementById('input-q18');
+  const val = input.value.toLowerCase();
+  const fb = document.getElementById('fb-q18');
+  if (val.length < 20) {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '✗ Please write all three corrected sentences.';
+    return;
+  }
+  const has1 = val.includes('was baked');
+  const has2 = val.includes('were written');
+  const has3 = val.includes('will be played');
+  let score = 0;
+  let msg = '';
+  if (has1) { score++; msg += '✓ #1 correct: <strong>was baked</strong> (bake → baked, regular). '; }
+  else msg += '✗ #1: should be <strong>was baked</strong> (not "bake"). ';
+  if (has2) { score++; msg += '✓ #2 correct: <strong>were written</strong> (write → written, irregular). '; }
+  else msg += '✗ #2: should be <strong>were written</strong> (write → written, irregular). ';
+  if (has3) { score++; msg += '✓ #3 correct: <strong>will be played</strong> (need "be" after "will"). '; }
+  else msg += '✗ #3: should be <strong>will be played</strong> (will + be + PP). ';
+  fb.className = score === 3 ? 'feedback correct' : 'feedback wrong';
+  fb.innerHTML = msg;
+  const pts = score === 3 ? 5 : score >= 2 ? 3 : score === 1 ? 1 : 0;
+  setScore('q18', pts);
+  if (pts > 0) { input.classList.add('answered'); document.getElementById('card-q18').classList.add('completed'); }
+  saveState();
+}
+
+// ══════════════════════════════════
+//  CHAR COUNT
+// ══════════════════════════════════
+function updateCharCount(qid) {
+  const el = document.getElementById('input-' + qid);
+  const count = document.getElementById('count-' + qid);
+  if (el && count) count.textContent = el.value.length + ' characters';
+}
+
+// ══════════════════════════════════
+//  SUBMIT ALL
+// ══════════════════════════════════
+function submitAll() {
+  const total = getTotalScore();
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+  const autoGraded = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q13','q14','q15','q18'].reduce((a,q) => a + (scores[q]||0), 0);
+  const openGraded = ['q12','q16','q17','q19','q20'].reduce((a,q) => a + (scores[q]||0), 0);
+
+  document.getElementById('finalNum').textContent = total + '/100';
+  document.getElementById('bd-auto').textContent = autoGraded;
+  document.getElementById('bd-open').textContent = openGraded;
+  document.getElementById('bd-time').textContent = m + 'm ' + s + 's';
+
+  let grade = '';
+  if (total >= 90) grade = '🏆 Excellent! Outstanding work!';
+  else if (total >= 75) grade = '⭐ Very Good! Keep it up!';
+  else if (total >= 60) grade = '👍 Good. Review the passive formula and irregular verbs.';
+  else if (total >= 45) grade = '📖 Fair. Review the explanation section and try again.';
+  else grade = '💪 Keep practicing! Read the explanation again carefully.';
+  document.getElementById('gradeWord').textContent = grade;
+
+  document.getElementById('finalSection').classList.add('show');
+  document.getElementById('finalSection').scrollIntoView({ behavior: 'smooth' });
+  saveState();
+}
+
+// ══════════════════════════════════
+//  INIT
+// ══════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  // restore char counts
+  ['q12','q16','q17','q18','q19','q20'].forEach(updateCharCount);
+});
+</script>
+</body>
+</html>
